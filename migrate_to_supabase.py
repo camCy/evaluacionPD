@@ -3,8 +3,10 @@ import openpyxl
 from supabase import create_client, Client
 import os
 
-URL = "https://aurtxbfckcdqrhtjufpt.supabase.co"
-KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF1cnR4YmZja2NkcXJodGp1ZnB0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg2MjAyMTUsImV4cCI6MjA5NDE5NjIxNX0.RTzh2C2OwCM4DVuHmWZhf-Y6wgcBcumUZclWvXT-C9s"
+URL = os.environ.get("SUPABASE_URL", "")
+KEY = os.environ.get("SUPABASE_ANON_KEY", "")
+if not URL or not KEY:
+    raise RuntimeError("Missing SUPABASE_URL or SUPABASE_ANON_KEY environment variables")
 
 supabase: Client = create_client(URL, KEY)
 
